@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<meta charset="UTF-8">
+<title>Order History</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<h2>Order History</h2>
+
+<div id="orders"></div>
+
+<script>
+
+fetch("https://r39tke7l32.execute-api.ap-south-1.amazonaws.com/prod/orders")
+.then(res => res.json())
+.then(data => {
+
+let orders = JSON.parse(data.body);
+
+let output="";
+
+orders.forEach(order => {
+
+output += `
+<div class="product">
+<h3>Order ID: ${order.orderId}</h3>
+<p>Product ID: ${order.productId}</p>
+<p>Quantity: ${order.quantity}</p>
+</div>
+`;
+
+});
+
+document.getElementById("orders").innerHTML=output;
+
+});
+
+</script>
+
+</body>
+
+</html>

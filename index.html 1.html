@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<meta charset="UTF-8">
+<title>DEYO Cloud Store</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="navbar">
+<h2>DEYO Cloud Store</h2>
+<div class="cart">
+<a href="orders.html" style="color:white;margin-right:20px;">Orders</a>    
+🛒 Cart: <span id="cart-count">0</span>
+</div>
+</div>
+
+<div id="products"></div>
+<div id="popup" class="popup">
+<div class="popup-content">
+<div class="tick">✔</div>
+<h3>Order Confirmed!</h3>
+<p>Your order was placed successfully.</p>
+<button onclick="closePopup()">OK</button>
+</div>
+</div>
+<script src="script.js?v=10"></script>
+
+</body>
+
+</html>

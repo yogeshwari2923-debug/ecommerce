@@ -1,0 +1,50 @@
+import json
+import boto3
+import uuid
+
+dynamodb = boto3.resource('dynamodb')
+table = dynamodb.Table('Orders')
+
+def lambda_handler(event, context):
+
+    print("EVENT:", event)
+
+    
+    
+    if 'body' in event:
+        body = json.loads(event['body'])
+    else:
+        body = event
+
+    productId = body.get('productId')
+    quantity = body.get('quantity')
+
+    print("Received productId:", productId)
+    print("Received quantity:", quantity)
+
+    if not productId:
+        return {
+            'statusCode': 400,
+            'body': json.dumps('productId missing')
+        }
+
+    orderId = str(uuid.uuid4())
+
+    table.put_item(
+        Item={
+            'orderId': orderId,
+            'productId': str(productId),
+            'quantity': int(quantity)
+        }
+    )
+
+    return {
+        'statusCode': 200,
+        'headers': {
+            'Access-Control-Allow-Origin': '*'
+        },
+        'body': json.dumps({
+            'message': 'Order placed',
+            'orderId': orderId
+        })
+    }
